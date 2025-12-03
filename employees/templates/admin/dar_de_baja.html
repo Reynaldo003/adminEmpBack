@@ -1,0 +1,22 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content %}
+  <h1>{{ title }}</h1>
+  <p>Has seleccionado {{ employees|length }} empleado(s) para dar de baja.</p>
+
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" name="action" value="{{ action }}">
+    <input type="hidden" name="select_across" value="0">
+    <input type="submit" name="apply" value="Confirmar baja" class="default">
+    <a href=".." class="button">Cancelar</a>
+  </form>
+
+  <h3>Seleccionados:</h3>
+  <ul>
+    {% for e in employees %}
+      <li>{{ e.first_name }} {{ e.last_name }} — {{ e.position }}</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
